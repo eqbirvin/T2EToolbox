@@ -61,6 +61,16 @@ class DisplayFixBootWorker(
             }
         }
 
+        // Cutout overrides persist across reboots; this only catches apps installed while the
+        // app process wasn't running.
+        val cutoutSettings = app.ignoreCutoutRepository.settings
+        if (cutoutSettings.isGlobalEnabled.value || cutoutSettings.priorSnapshot.value.isNotEmpty()) {
+            val bound = displayRepo.waitForShizuku(timeoutMs = 15000)
+            if (bound) {
+                app.ignoreCutoutRepository.reconcile("boot")
+            }
+        }
+
         return Result.success()
     }
 

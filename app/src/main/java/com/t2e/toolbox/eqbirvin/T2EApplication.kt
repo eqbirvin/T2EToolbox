@@ -44,9 +44,14 @@ class T2EApplication : Application() {
         com.t2e.toolbox.eqbirvin.data.TypingScrollBlockRepository(settingsRepository)
     }
 
+    val ignoreCutoutRepository: com.t2e.toolbox.eqbirvin.data.IgnoreCutoutRepository by lazy {
+        com.t2e.toolbox.eqbirvin.data.IgnoreCutoutRepository(applicationContext)
+    }
+
     override fun onCreate() {
         super.onCreate()
         circleToSearchCleanupRepository.startObserving()
+        ignoreCutoutRepository.startMonitoring()
         val screenFilter = android.content.IntentFilter().apply {
             addAction(android.content.Intent.ACTION_SCREEN_ON)
             addAction(android.content.Intent.ACTION_SCREEN_OFF)

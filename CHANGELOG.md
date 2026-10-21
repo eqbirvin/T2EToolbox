@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.13.0] - 2026-10-20
+### Added
+- **Ignore Hole Punch**: lets full-screen and landscape apps draw under the punch-hole camera instead of leaving a black bar beside it.
+  - **Apply to All Older Apps** switch covers every launchable app built for Android 14 or older (apps built for Android 15+ already do this).
+  - **Per-app Auto / On / Off** control, with search and an Older apps / All apps filter. Off excludes an app from the global switch.
+  - Uses the Android 15 app-compat override `OVERRIDE_LAYOUT_IN_DISPLAY_CUTOUT_MODE` through Shizuku. Running apps are never force-closed; the change applies the next time an app starts.
+  - Each app's previous setting is saved before it is changed and restored when the app or the feature is turned off. **Restore All Apps** undoes everything in one tap, and per-app failures are listed on screen.
+  - New installs are picked up automatically, and anything installed while the app wasn't running is caught at boot.
+  - Normal screens don't change: the status bar still surrounds the camera, and apps that keep their own content clear of it look the same.
+
 ## [0.12.6] - 2026-10-20
 ### Added
 - **App version in header**: The home screen header now shows the installed app version (e.g. `v0.12.6`) next to the "T2E Toolbox" title.
