@@ -25,8 +25,7 @@ class AppViewModelFactory(
     private val perAppDpiRepo: PerAppDpiRepository,
     private val keyboardBacklightRepo: com.t2e.toolbox.eqbirvin.data.KeyboardBacklightRepository,
     private val ctsCleanupRepo: com.t2e.toolbox.eqbirvin.data.CircleToSearchCleanupRepository,
-    private val typingBlockRepo: com.t2e.toolbox.eqbirvin.data.TypingScrollBlockRepository,
-    private val ignoreCutoutRepo: com.t2e.toolbox.eqbirvin.data.IgnoreCutoutRepository
+    private val typingBlockRepo: com.t2e.toolbox.eqbirvin.data.TypingScrollBlockRepository
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(DisplayFixViewModel::class.java)) {
@@ -60,10 +59,6 @@ class AppViewModelFactory(
         if (modelClass.isAssignableFrom(com.t2e.toolbox.eqbirvin.ui.typingblock.TypingScrollBlockViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
             return com.t2e.toolbox.eqbirvin.ui.typingblock.TypingScrollBlockViewModel(settingsRepo, typingBlockRepo, displayRepo) as T
-        }
-        if (modelClass.isAssignableFrom(com.t2e.toolbox.eqbirvin.ui.ignorecutout.IgnoreCutoutViewModel::class.java)) {
-            @Suppress("UNCHECKED_CAST")
-            return com.t2e.toolbox.eqbirvin.ui.ignorecutout.IgnoreCutoutViewModel(context, ignoreCutoutRepo, displayRepo) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
     }

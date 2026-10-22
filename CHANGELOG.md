@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.13.1] - 2026-10-21
+### Removed
+- **Ignore Hole Punch** (added in 0.13.0) has been removed because it did not work as intended. The app is functionally identical to 0.12.6.
+
 ## [0.13.0] - 2026-10-20
 ### Added
 - **Ignore Hole Punch**: lets full-screen and landscape apps draw under the punch-hole camera instead of leaving a black bar beside it.

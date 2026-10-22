@@ -63,8 +63,7 @@ class MainActivity : ComponentActivity() {
             perAppDpiRepo = perAppDpiRepo,
             keyboardBacklightRepo = keyboardBacklightRepo,
             ctsCleanupRepo = ctsCleanupRepo,
-            typingBlockRepo = typingBlockRepo,
-            ignoreCutoutRepo = app.ignoreCutoutRepository
+            typingBlockRepo = typingBlockRepo
         )
 
         setContent {
@@ -81,7 +80,6 @@ class MainActivity : ComponentActivity() {
                                     onNavigateToKeyboardBacklight = { navController.navigate("keyboardBacklight") },
                                     onNavigateToTypingScrollBlock = { navController.navigate("typingScrollBlock") },
                                     onNavigateToPerAppDpi = { navController.navigate("perAppDpi") },
-                                    onNavigateToIgnoreCutout = { navController.navigate("ignoreCutout") },
                                     onNavigateToDisplayFix = { navController.navigate("displayFix") },
                                     onNavigateToUnifiedPullDown = { navController.navigate("unifiedPullDown") },
                                     onNavigateToVolumeMode = { navController.navigate("volumeMode") },
@@ -112,29 +110,6 @@ class MainActivity : ComponentActivity() {
                             }
 
                             PerAppDpiScreen(
-                                uiState = uiState,
-                                actions = actions
-                            )
-                        }
-                        composable("ignoreCutout") {
-                            val viewModel: com.t2e.toolbox.eqbirvin.ui.ignorecutout.IgnoreCutoutViewModel =
-                                viewModel(factory = viewModelFactory)
-                            val uiState by viewModel.uiState.collectAsState()
-
-                            val actions = remember(viewModel, navController) {
-                                com.t2e.toolbox.eqbirvin.ui.ignorecutout.IgnoreCutoutActions(
-                                    onToggleGlobal = { viewModel.setGlobalEnabled(it) },
-                                    onSetRule = { pkg, rule -> viewModel.setRule(pkg, rule) },
-                                    onRestoreAll = { viewModel.restoreAll() },
-                                    onSearchQueryChange = { viewModel.setSearchQuery(it) },
-                                    onShowAllAppsChange = { viewModel.setShowAllApps(it) },
-                                    onRequestPermission = { viewModel.onRequestPermission() },
-                                    onRefresh = { viewModel.refresh() },
-                                    onBack = { navController.popBackStack() }
-                                )
-                            }
-
-                            com.t2e.toolbox.eqbirvin.ui.ignorecutout.IgnoreCutoutScreen(
                                 uiState = uiState,
                                 actions = actions
                             )

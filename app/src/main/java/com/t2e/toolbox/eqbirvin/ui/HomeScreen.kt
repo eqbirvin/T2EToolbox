@@ -15,7 +15,6 @@ data class HomeScreenActions(
     val onNavigateToKeyboardBacklight: () -> Unit,
     val onNavigateToTypingScrollBlock: () -> Unit,
     val onNavigateToPerAppDpi: () -> Unit,
-    val onNavigateToIgnoreCutout: () -> Unit,
     val onNavigateToDisplayFix: () -> Unit,
     val onNavigateToUnifiedPullDown: () -> Unit,
     val onNavigateToVolumeMode: () -> Unit,
@@ -83,18 +82,6 @@ fun HomeScreen(actions: HomeScreenActions) {
                     Text("Per-App Scaling (DPI)", style = MaterialTheme.typography.titleMedium)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text("Force tablet or desktop layouts for specific apps (e.g. Instagram) to eliminate content cutoff.")
-                }
-            }
-
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { actions.onNavigateToIgnoreCutout() }
-            ) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text("Ignore Hole Punch", style = MaterialTheme.typography.titleMedium)
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text("Let full-screen and landscape apps draw under the punch-hole camera instead of leaving a black bar.")
                 }
             }
 
