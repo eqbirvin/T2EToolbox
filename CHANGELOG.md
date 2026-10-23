@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.14.0] - 2026-10-23
+### Added
+- **Mini Mode**: narrows the screen to a portrait aspect ratio (black bars on the sides) for reels, TikTok, Shorts and other vertical video that gets cropped on the square screen.
+  - **Your UI size is kept**: unlike the stock mini mode, text and icons are not enlarged. Your display density (including a custom smallest width) is left untouched and only the usable width changes. It also works on top of Display Fix.
+  - **Aspect ratios**: 9:20, 9:18, 9:16 (default), 10:16, 2:3 and 3:4, each showing the resulting resolution and dp width.
+  - **Quick Settings tile** to turn Mini Mode on or off from anywhere, with an "Add Quick Settings Tile" button.
+  - **Automatic per app**: pick apps (e.g. Instagram, TikTok) and Mini Mode turns on while they are open and off when you leave them. Turning it off with the tile inside one of those apps keeps it off until you switch apps. Requires the Unified Pull-Down accessibility service.
+  - Apps handled automatically by Mini Mode skip their Per-App DPI rule, so the narrower width doesn't shrink their UI.
+  - The previous resolution is saved before every change and restored when Mini Mode turns off. A restart always turns Mini Mode off, and the result of the last change is shown on screen.
+
 ## [0.13.1] - 2026-10-21
 ### Removed
 - **Ignore Hole Punch** (added in 0.13.0) has been removed because it did not work as intended. The app is functionally identical to 0.12.6.

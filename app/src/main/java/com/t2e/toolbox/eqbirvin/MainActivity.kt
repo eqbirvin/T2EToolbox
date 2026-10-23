@@ -52,6 +52,7 @@ class MainActivity : ComponentActivity() {
         val keyboardBacklightRepo = app.keyboardBacklightRepository
         val ctsCleanupRepo = app.circleToSearchCleanupRepository
         val typingBlockRepo = app.typingScrollBlockRepository
+        val miniModeRepo = app.miniModeRepository
 
         val viewModelFactory = AppViewModelFactory(
             context = this,
@@ -63,7 +64,8 @@ class MainActivity : ComponentActivity() {
             perAppDpiRepo = perAppDpiRepo,
             keyboardBacklightRepo = keyboardBacklightRepo,
             ctsCleanupRepo = ctsCleanupRepo,
-            typingBlockRepo = typingBlockRepo
+            typingBlockRepo = typingBlockRepo,
+            miniModeRepo = miniModeRepo
         )
 
         setContent {
@@ -80,6 +82,7 @@ class MainActivity : ComponentActivity() {
                                     onNavigateToKeyboardBacklight = { navController.navigate("keyboardBacklight") },
                                     onNavigateToTypingScrollBlock = { navController.navigate("typingScrollBlock") },
                                     onNavigateToPerAppDpi = { navController.navigate("perAppDpi") },
+                                    onNavigateToMiniMode = { navController.navigate("miniMode") },
                                     onNavigateToDisplayFix = { navController.navigate("displayFix") },
                                     onNavigateToUnifiedPullDown = { navController.navigate("unifiedPullDown") },
                                     onNavigateToVolumeMode = { navController.navigate("volumeMode") },
@@ -110,6 +113,35 @@ class MainActivity : ComponentActivity() {
                             }
 
                             PerAppDpiScreen(
+                                uiState = uiState,
+                                actions = actions
+                            )
+                        }
+                        composable("miniMode") {
+                            val viewModel: com.t2e.toolbox.eqbirvin.ui.minimode.MiniModeViewModel =
+                                viewModel(factory = viewModelFactory)
+                            val uiState by viewModel.uiState.collectAsState()
+
+                            val actions = remember(viewModel, navController) {
+                                com.t2e.toolbox.eqbirvin.ui.minimode.MiniModeActions(
+                                    onSetOn = { viewModel.setOn(it) },
+                                    onSetAutoEnabled = { viewModel.setAutoEnabled(it) },
+                                    onSetRatio = { viewModel.setRatio(it) },
+                                    onAddApp = { viewModel.addApp(it) },
+                                    onRemoveApp = { viewModel.removeApp(it) },
+                                    onOpenAppPicker = { viewModel.openAppPicker() },
+                                    onCloseAppPicker = { viewModel.closeAppPicker() },
+                                    onRequestPermission = { viewModel.onRequestPermission() },
+                                    onRequestAddTile = { viewModel.requestAddTile() },
+                                    onOpenAccessibilitySettings = {
+                                        startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                                    },
+                                    onRefresh = { viewModel.refreshState() },
+                                    onBack = { navController.popBackStack() }
+                                )
+                            }
+
+                            com.t2e.toolbox.eqbirvin.ui.minimode.MiniModeScreen(
                                 uiState = uiState,
                                 actions = actions
                             )

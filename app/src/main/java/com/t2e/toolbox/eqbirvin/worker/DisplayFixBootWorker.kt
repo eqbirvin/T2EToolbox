@@ -31,6 +31,12 @@ class DisplayFixBootWorker(
         val settingsRepo = app.settingsRepository
         val displayRepo = app.displayFixRepository
 
+        // Must run before Display Fix so it snapshots the user's size, not a leftover Mini Mode size.
+        app.miniModeRepository.settings.setManualOn(false)
+        if (app.miniModeRepository.isActive.value && displayRepo.waitForShizuku()) {
+            app.miniModeRepository.restoreAfterBoot()
+        }
+
         if (settingsRepo.isDisplayFixEnabled.value) {
             val bound = displayRepo.waitForShizuku()
             if (bound) {

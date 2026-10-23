@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.t2e.toolbox.eqbirvin.data.CurrentDisplayState
 import com.t2e.toolbox.eqbirvin.data.DisplayFixRepository
 import com.t2e.toolbox.eqbirvin.data.LastRunRecord
+import com.t2e.toolbox.eqbirvin.data.MiniModeRepository
 import com.t2e.toolbox.eqbirvin.data.SettingsRepository
 import com.t2e.toolbox.eqbirvin.data.ShizukuStatus
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +27,8 @@ data class DisplayFixUiState(
 
 class DisplayFixViewModel(
     private val settingsRepo: SettingsRepository,
-    private val displayRepo: DisplayFixRepository
+    private val displayRepo: DisplayFixRepository,
+    private val miniModeRepo: MiniModeRepository
 ) : ViewModel() {
 
     private val _isWorking = MutableStateFlow(false)
@@ -69,10 +71,12 @@ class DisplayFixViewModel(
         viewModelScope.launch {
             _isWorking.value = true
             settingsRepo.setDisplayFixEnabled(enabled)
-            if (enabled) {
-                displayRepo.enableFix("Manual")
-            } else {
-                displayRepo.disableFix("Manual")
+            miniModeRepo.withMiniModeSuspended {
+                if (enabled) {
+                    displayRepo.enableFix("Manual")
+                } else {
+                    displayRepo.disableFix("Manual")
+                }
             }
             refreshState()
             _isWorking.value = false
@@ -82,7 +86,7 @@ class DisplayFixViewModel(
     fun runNow() {
         viewModelScope.launch {
             _isWorking.value = true
-            displayRepo.enableFix("Manual")
+            miniModeRepo.withMiniModeSuspended { displayRepo.enableFix("Manual") }
             refreshState()
             _isWorking.value = false
         }

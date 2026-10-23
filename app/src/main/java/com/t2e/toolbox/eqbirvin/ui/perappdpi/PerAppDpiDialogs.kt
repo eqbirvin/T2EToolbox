@@ -72,7 +72,8 @@ fun AppPickerDialog(
     alreadyConfiguredPackages: Set<String>,
     isLoading: Boolean,
     onAppSelected: (AppInfoItem) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    title: String = "Select App to Scale"
 ) {
     var searchQuery by remember { mutableStateOf("") }
     val filteredApps = remember(installedApps, searchQuery, alreadyConfiguredPackages) {
@@ -98,7 +99,7 @@ fun AppPickerDialog(
                     .padding(16.dp)
             ) {
                 Text(
-                    text = "Select App to Scale",
+                    text = title,
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )

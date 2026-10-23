@@ -26,7 +26,8 @@ private const val SETTLE_DEBOUNCE_MS = 180L
 
 class PerAppDpiRepository(
     private val context: Context,
-    private val settingsRepo: SettingsRepository
+    private val settingsRepo: SettingsRepository,
+    private val isMiniModeAutoApp: (String) -> Boolean = { false }
 ) {
     private val repoScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -237,7 +238,8 @@ class PerAppDpiRepository(
         _currentForegroundPackage.value = packageName
 
         val rules = settingsRepo.perAppDpiRules.value
-        val rule = rules[packageName]
+        // Mini Mode owns apps it auto-applies to: a DPI rule computed from the narrowed width would shrink the UI.
+        val rule = rules[packageName]?.takeUnless { isMiniModeAutoApp(packageName) }
 
         applyJob?.cancel()
         applyJob = repoScope.launch {

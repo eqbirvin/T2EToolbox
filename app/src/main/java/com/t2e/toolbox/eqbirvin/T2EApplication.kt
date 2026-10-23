@@ -29,7 +29,16 @@ class T2EApplication : Application() {
     }
 
     val perAppDpiRepository: com.t2e.toolbox.eqbirvin.data.PerAppDpiRepository by lazy {
-        com.t2e.toolbox.eqbirvin.data.PerAppDpiRepository(applicationContext, settingsRepository)
+        com.t2e.toolbox.eqbirvin.data.PerAppDpiRepository(applicationContext, settingsRepository) { pkg ->
+            miniModeRepository.isAutoApp(pkg)
+        }
+    }
+
+    val miniModeRepository: com.t2e.toolbox.eqbirvin.data.MiniModeRepository by lazy {
+        com.t2e.toolbox.eqbirvin.data.MiniModeRepository(
+            applicationContext,
+            com.t2e.toolbox.eqbirvin.data.MiniModeSettings(applicationContext)
+        )
     }
 
     val keyboardBacklightRepository: com.t2e.toolbox.eqbirvin.data.KeyboardBacklightRepository by lazy {

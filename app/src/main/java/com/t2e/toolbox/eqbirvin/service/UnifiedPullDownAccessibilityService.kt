@@ -52,6 +52,7 @@ class UnifiedPullDownAccessibilityService : AccessibilityService() {
     private lateinit var displayFixRepo: DisplayFixRepository
     private lateinit var perAppDpiRepo: com.t2e.toolbox.eqbirvin.data.PerAppDpiRepository
     private lateinit var typingBlockRepo: com.t2e.toolbox.eqbirvin.data.TypingScrollBlockRepository
+    private lateinit var miniModeRepo: com.t2e.toolbox.eqbirvin.data.MiniModeRepository
 
     private var windowManager: WindowManager? = null
     private var overlayView: StatusbarOverlayView? = null
@@ -100,6 +101,7 @@ class UnifiedPullDownAccessibilityService : AccessibilityService() {
         displayFixRepo = app.displayFixRepository
         perAppDpiRepo = app.perAppDpiRepository
         typingBlockRepo = app.typingScrollBlockRepository
+        miniModeRepo = app.miniModeRepository
         val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         windowManager = wm
         typingScrollBlockMgr = TypingScrollBlockManager(this, wm, typingBlockRepo, serviceScope)
@@ -215,6 +217,7 @@ class UnifiedPullDownAccessibilityService : AccessibilityService() {
 
                 val className = event.className?.toString() ?: ""
                 handlePerAppDpiWindowState(event, pkg, className)
+                handleMiniModeWindowState(event, pkg, className)
                 handleCtsWindowState(pkg, className)
                 typingScrollBlockMgr?.handleWindowState(perAppDpiRepo.isHomeOrRecentsPackage(pkg))
             }
@@ -245,6 +248,14 @@ class UnifiedPullDownAccessibilityService : AccessibilityService() {
         val isApplicationWindow = resolveIsApplicationWindow(event.windowId)
         Log.d(TAG, "WindowState: pkg=$pkg, class=$className, isHome=$isHomeOrRecents, appWindow=$isApplicationWindow")
         perAppDpiRepo.onPackageForeground(pkg, isHomeOrRecents, className, isApplicationWindow)
+    }
+
+    private fun handleMiniModeWindowState(event: AccessibilityEvent, pkg: String, className: String) {
+        if (pkg.isEmpty() || !miniModeRepo.settings.isAutoEnabled.value) return
+        if (className.startsWith("android.widget.") || className.startsWith("android.view.")) return
+        if (perAppDpiRepo.isInputMethodPackage(pkg)) return
+        val isHomeOrRecents = perAppDpiRepo.isHomeOrRecentsPackage(pkg)
+        miniModeRepo.onPackageForeground(pkg, isHomeOrRecents, className, resolveIsApplicationWindow(event.windowId))
     }
 
     /**

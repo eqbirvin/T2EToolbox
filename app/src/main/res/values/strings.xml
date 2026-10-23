@@ -5,4 +5,5 @@
     <string name="volume_mode_app_name">Volume Mode</string>
     <string name="volume_mode_title">Volume Mode Switcher</string>
     <string name="volume_mode_description">Adds an invisible shortcut app to cycle between Sound, Vibrate, and Silent modes when launched or triggered by the programmable side key.</string>
+    <string name="mini_mode_tile_label">Mini Mode</string>
 </resources>
