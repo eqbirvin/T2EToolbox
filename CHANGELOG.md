@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.15.0] - 2026-10-25
+### Added
+- **Dark Mode switch**: a toggle with a moon icon at the top of the home screen switches the whole app between light and dark themes. The choice is remembered, and status bar and navigation bar icons switch to match. Light remains the default.
+
 ## [0.14.0] - 2026-10-23
 ### Added
 - **Mini Mode**: narrows the screen to a portrait aspect ratio (black bars on the sides) for reels, TikTok, Shorts and other vertical video that gets cropped on the square screen.

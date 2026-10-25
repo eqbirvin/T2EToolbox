@@ -8,8 +8,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.t2e.toolbox.eqbirvin.BuildConfig
+import com.t2e.toolbox.eqbirvin.R
 
 data class HomeScreenActions(
     val onNavigateToKeyboardBacklight: () -> Unit,
@@ -20,26 +24,45 @@ data class HomeScreenActions(
     val onNavigateToUnifiedPullDown: () -> Unit,
     val onNavigateToVolumeMode: () -> Unit,
     val onNavigateToFlashlightIndicator: () -> Unit,
-    val onNavigateToCtsCleanup: () -> Unit
+    val onNavigateToCtsCleanup: () -> Unit,
+    val onSetDarkMode: (Boolean) -> Unit
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(actions: HomeScreenActions) {
+fun HomeScreen(isDarkMode: Boolean, actions: HomeScreenActions) {
     Scaffold(
         topBar = {
-            TopAppBar(title = {
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text("T2E Toolbox")
+            TopAppBar(
+                title = {
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text("T2E Toolbox")
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = "v${BuildConfig.VERSION_NAME}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(bottom = 3.dp)
+                        )
+                    }
+                },
+                actions = {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_dark_mode),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp)
+                    )
                     Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = "v${BuildConfig.VERSION_NAME}",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 3.dp)
+                    Switch(
+                        checked = isDarkMode,
+                        onCheckedChange = actions.onSetDarkMode,
+                        modifier = Modifier
+                            .padding(end = 12.dp)
+                            .semantics { contentDescription = "Dark mode" }
                     )
                 }
-            })
+            )
         }
     ) { padding ->
         Column(

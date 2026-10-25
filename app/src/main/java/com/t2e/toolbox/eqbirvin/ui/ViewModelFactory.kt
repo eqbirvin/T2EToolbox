@@ -29,6 +29,10 @@ class AppViewModelFactory(
     private val miniModeRepo: com.t2e.toolbox.eqbirvin.data.MiniModeRepository
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(ThemeViewModel::class.java)) {
+            @Suppress("UNCHECKED_CAST")
+            return ThemeViewModel(settingsRepo) as T
+        }
         if (modelClass.isAssignableFrom(DisplayFixViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
             return DisplayFixViewModel(settingsRepo, displayRepo, miniModeRepo) as T

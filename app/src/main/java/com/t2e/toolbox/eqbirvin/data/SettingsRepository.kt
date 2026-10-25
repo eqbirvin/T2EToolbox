@@ -258,6 +258,15 @@ class SettingsRepository(context: Context) {
     private val _scrollBlockDebounceMs = MutableStateFlow(prefs.getInt("scroll_block_debounce_ms", 800))
     val scrollBlockDebounceMs: StateFlow<Int> = _scrollBlockDebounceMs.asStateFlow()
 
+    // Appearance
+    private val _isDarkMode = MutableStateFlow(prefs.getBoolean("dark_mode", false))
+    val isDarkMode: StateFlow<Boolean> = _isDarkMode.asStateFlow()
+
+    suspend fun setDarkMode(enabled: Boolean) = withContext(Dispatchers.IO) {
+        prefs.edit().putBoolean("dark_mode", enabled).apply()
+        _isDarkMode.value = enabled
+    }
+
     suspend fun setDisplayFixEnabled(enabled: Boolean) = withContext(Dispatchers.IO) {
         prefs.edit().putBoolean("display_fix_enabled", enabled).apply()
         _isDisplayFixEnabled.value = enabled

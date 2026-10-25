@@ -8,7 +8,10 @@ import androidx.activity.compose.setContent
 import androidx.core.view.WindowCompat
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -38,10 +41,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        WindowCompat.getInsetsController(window, window.decorView).apply {
-            isAppearanceLightStatusBars = true
-            isAppearanceLightNavigationBars = true
-        }
         val app = application as T2EApplication
         val settingsRepo = app.settingsRepository
         val displayRepo = app.displayFixRepository
@@ -69,7 +68,15 @@ class MainActivity : ComponentActivity() {
         )
 
         setContent {
-            MaterialTheme {
+            val themeViewModel: com.t2e.toolbox.eqbirvin.ui.ThemeViewModel = viewModel(factory = viewModelFactory)
+            val isDarkMode by themeViewModel.isDarkMode.collectAsState()
+            SideEffect {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = !isDarkMode
+                    isAppearanceLightNavigationBars = !isDarkMode
+                }
+            }
+            MaterialTheme(colorScheme = if (isDarkMode) darkColorScheme() else lightColorScheme()) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -87,10 +94,11 @@ class MainActivity : ComponentActivity() {
                                     onNavigateToUnifiedPullDown = { navController.navigate("unifiedPullDown") },
                                     onNavigateToVolumeMode = { navController.navigate("volumeMode") },
                                     onNavigateToFlashlightIndicator = { navController.navigate("flashlightIndicator") },
-                                    onNavigateToCtsCleanup = { navController.navigate("ctsCleanup") }
+                                    onNavigateToCtsCleanup = { navController.navigate("ctsCleanup") },
+                                    onSetDarkMode = { themeViewModel.setDarkMode(it) }
                                 )
                             }
-                            HomeScreen(actions = homeActions)
+                            HomeScreen(isDarkMode = isDarkMode, actions = homeActions)
                         }
                         composable("perAppDpi") {
                             val viewModel: PerAppDpiViewModel = viewModel(factory = viewModelFactory)
