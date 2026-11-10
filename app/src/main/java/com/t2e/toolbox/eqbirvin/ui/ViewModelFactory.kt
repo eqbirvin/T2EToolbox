@@ -26,9 +26,14 @@ class AppViewModelFactory(
     private val keyboardBacklightRepo: com.t2e.toolbox.eqbirvin.data.KeyboardBacklightRepository,
     private val ctsCleanupRepo: com.t2e.toolbox.eqbirvin.data.CircleToSearchCleanupRepository,
     private val typingBlockRepo: com.t2e.toolbox.eqbirvin.data.TypingScrollBlockRepository,
-    private val miniModeRepo: com.t2e.toolbox.eqbirvin.data.MiniModeRepository
+    private val miniModeRepo: com.t2e.toolbox.eqbirvin.data.MiniModeRepository,
+    private val appManagerRepo: com.t2e.toolbox.eqbirvin.data.AppManagerRepository
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(com.t2e.toolbox.eqbirvin.ui.appmanager.AppManagerViewModel::class.java)) {
+            @Suppress("UNCHECKED_CAST")
+            return com.t2e.toolbox.eqbirvin.ui.appmanager.AppManagerViewModel(appManagerRepo, displayRepo) as T
+        }
         if (modelClass.isAssignableFrom(ThemeViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
             return ThemeViewModel(settingsRepo) as T

@@ -53,6 +53,13 @@ class T2EApplication : Application() {
         com.t2e.toolbox.eqbirvin.data.TypingScrollBlockRepository(settingsRepository)
     }
 
+    val appManagerRepository: com.t2e.toolbox.eqbirvin.data.AppManagerRepository by lazy {
+        com.t2e.toolbox.eqbirvin.data.AppManagerRepository(
+            applicationContext,
+            com.t2e.toolbox.eqbirvin.data.AppManagerSettings(applicationContext)
+        )
+    }
+
     override fun onCreate() {
         super.onCreate()
         circleToSearchCleanupRepository.startObserving()

@@ -12,8 +12,8 @@ android {
         applicationId = "com.t2e.toolbox.eqbirvin"
         minSdk = 31
         targetSdk = 35
-        versionCode = 34
-        versionName = "0.15.0"
+        versionCode = 35
+        versionName = "0.16.0"
 
         vectorDrawables {
             useSupportLibrary = true

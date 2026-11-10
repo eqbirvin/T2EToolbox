@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.16.0] - 2026-11-09
+### Added
+- **App Manager**: disable, enable, uninstall and restore apps through Shizuku, including preinstalled system apps.
+  - Lists every app on the device with its state (Enabled / Disabled / Uninstalled), searchable by name or package, with All / User / System / Disabled & Removed filters.
+  - System apps are removed for your user only and keep their APK, so **Restore** brings them back at any time. Uninstalling a user app is permanent and is labeled that way.
+  - Critical packages (system UI, Settings, phone, package installer, Google Play services, Shizuku, your launcher and keyboard, and T2E Toolbox itself) are protected and can't be changed.
+  - **My debloat setup** preset: re-applies the 43 apps you had disabled or removed before (6 disabled, 37 removed), leaving the pedometer alone. You can untick any app before applying, and **Restore** turns the ticked apps back on. The system updater entry is flagged, since OTA updates aren't offered while it's removed.
+  - Each app's original state is saved before T2E Toolbox first changes it. **Undo All Changes** puts everything back, and every change is checked afterwards, with failures listed on screen.
+
 ## [0.15.0] - 2026-10-25
 ### Added
 - **Dark Mode switch**: a toggle with a moon icon at the top of the home screen switches the whole app between light and dark themes. The choice is remembered, and status bar and navigation bar icons switch to match. Light remains the default.

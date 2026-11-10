@@ -64,7 +64,8 @@ class MainActivity : ComponentActivity() {
             keyboardBacklightRepo = keyboardBacklightRepo,
             ctsCleanupRepo = ctsCleanupRepo,
             typingBlockRepo = typingBlockRepo,
-            miniModeRepo = miniModeRepo
+            miniModeRepo = miniModeRepo,
+            appManagerRepo = app.appManagerRepository
         )
 
         setContent {
@@ -95,10 +96,44 @@ class MainActivity : ComponentActivity() {
                                     onNavigateToVolumeMode = { navController.navigate("volumeMode") },
                                     onNavigateToFlashlightIndicator = { navController.navigate("flashlightIndicator") },
                                     onNavigateToCtsCleanup = { navController.navigate("ctsCleanup") },
+                                    onNavigateToAppManager = { navController.navigate("appManager") },
                                     onSetDarkMode = { themeViewModel.setDarkMode(it) }
                                 )
                             }
                             HomeScreen(isDarkMode = isDarkMode, actions = homeActions)
+                        }
+                        composable("appManager") {
+                            val viewModel: com.t2e.toolbox.eqbirvin.ui.appmanager.AppManagerViewModel =
+                                viewModel(factory = viewModelFactory)
+                            val uiState by viewModel.uiState.collectAsState()
+
+                            val actions = remember(viewModel, navController) {
+                                com.t2e.toolbox.eqbirvin.ui.appmanager.AppManagerActions(
+                                    onQueryChange = { viewModel.setQuery(it) },
+                                    onFilterChange = { viewModel.setFilter(it) },
+                                    onSelectApp = { viewModel.selectApp(it) },
+                                    onDismissApp = { viewModel.dismissApp() },
+                                    onPerformAction = { app, action -> viewModel.performAction(app, action) },
+                                    onOpenPreset = { viewModel.openPreset() },
+                                    onClosePreset = { viewModel.closePreset() },
+                                    onTogglePresetItem = { viewModel.togglePresetItem(it) },
+                                    onSetAllPresetItems = { viewModel.setAllPresetItems(it) },
+                                    onApplyPreset = { viewModel.applyPreset() },
+                                    onRestorePreset = { viewModel.restorePreset() },
+                                    onOpenUndoConfirm = { viewModel.openUndoConfirm() },
+                                    onCloseUndoConfirm = { viewModel.closeUndoConfirm() },
+                                    onUndoAll = { viewModel.undoAllChanges() },
+                                    onClearStatus = { viewModel.clearStatus() },
+                                    onRequestPermission = { viewModel.requestShizukuPermission() },
+                                    onRefresh = { viewModel.refresh() },
+                                    onBack = { navController.popBackStack() }
+                                )
+                            }
+
+                            com.t2e.toolbox.eqbirvin.ui.appmanager.AppManagerScreen(
+                                uiState = uiState,
+                                actions = actions
+                            )
                         }
                         composable("perAppDpi") {
                             val viewModel: PerAppDpiViewModel = viewModel(factory = viewModelFactory)

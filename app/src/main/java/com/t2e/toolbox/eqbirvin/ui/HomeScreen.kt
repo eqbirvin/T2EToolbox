@@ -25,6 +25,7 @@ data class HomeScreenActions(
     val onNavigateToVolumeMode: () -> Unit,
     val onNavigateToFlashlightIndicator: () -> Unit,
     val onNavigateToCtsCleanup: () -> Unit,
+    val onNavigateToAppManager: () -> Unit,
     val onSetDarkMode: (Boolean) -> Unit
 )
 
@@ -178,6 +179,18 @@ fun HomeScreen(isDarkMode: Boolean, actions: HomeScreenActions) {
                     Text("Circle to Search Cleanup", style = MaterialTheme.typography.titleMedium)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text("Auto-delete orphaned screenshots after Google Lens opens, and one-tap storage purge.")
+                }
+            }
+
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { actions.onNavigateToAppManager() }
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("App Manager", style = MaterialTheme.typography.titleMedium)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("Disable, uninstall and restore apps (including system bloat) via Shizuku, with your saved debloat preset and one-tap undo.")
                 }
             }
         }
