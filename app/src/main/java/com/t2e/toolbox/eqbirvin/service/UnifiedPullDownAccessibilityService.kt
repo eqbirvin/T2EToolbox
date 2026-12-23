@@ -183,9 +183,10 @@ class UnifiedPullDownAccessibilityService : AccessibilityService() {
                 settingsRepo.isBlockScrollWhileTypingEnabled,
                 settingsRepo.isBlockOnKeystrokeEnabled,
                 settingsRepo.isBlockOnTextFieldFocusEnabled,
-                settingsRepo.scrollBlockDebounceMs
-            ) { master, keystroke, textField, debounce ->
-                TypingBlockConfig(master, keystroke, textField, debounce)
+                settingsRepo.scrollBlockDebounceMs,
+                typingBlockRepo.isSuspended
+            ) { master, keystroke, textField, debounce, suspended ->
+                TypingBlockConfig(master && !suspended, keystroke, textField, debounce)
             }.collect { cfg ->
                 typingScrollBlockMgr?.updateConfig(cfg.master, cfg.keystroke, cfg.textField, cfg.debounce)
             }

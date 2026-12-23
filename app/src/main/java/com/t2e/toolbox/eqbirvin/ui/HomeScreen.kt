@@ -26,6 +26,7 @@ data class HomeScreenActions(
     val onNavigateToFlashlightIndicator: () -> Unit,
     val onNavigateToCtsCleanup: () -> Unit,
     val onNavigateToAppManager: () -> Unit,
+    val onOpenRemoteInput: () -> Unit,
     val onSetDarkMode: (Boolean) -> Unit
 )
 
@@ -83,6 +84,18 @@ fun HomeScreen(isDarkMode: Boolean, actions: HomeScreenActions) {
                     Text("Keyboard Backlight", style = MaterialTheme.typography.titleMedium)
                     Spacer(modifier = Modifier.height(8.dp))
                     Text("Custom timeout up to 5 minutes, keep lit while screen is on, and brightness control.")
+                }
+            }
+
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { actions.onOpenRemoteInput() }
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    Text("Bluetooth Keyboard & Mouse", style = MaterialTheme.typography.titleMedium)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text("Use this phone's keyboard and a touchpad to control another phone, tablet or computer over Bluetooth.")
                 }
             }
 

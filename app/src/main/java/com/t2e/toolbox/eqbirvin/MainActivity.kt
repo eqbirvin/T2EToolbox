@@ -97,6 +97,14 @@ class MainActivity : ComponentActivity() {
                                     onNavigateToFlashlightIndicator = { navController.navigate("flashlightIndicator") },
                                     onNavigateToCtsCleanup = { navController.navigate("ctsCleanup") },
                                     onNavigateToAppManager = { navController.navigate("appManager") },
+                                    onOpenRemoteInput = {
+                                        startActivity(
+                                            Intent(
+                                                this@MainActivity,
+                                                com.t2e.toolbox.eqbirvin.ui.remoteinput.RemoteInputActivity::class.java
+                                            )
+                                        )
+                                    },
                                     onSetDarkMode = { themeViewModel.setDarkMode(it) }
                                 )
                             }

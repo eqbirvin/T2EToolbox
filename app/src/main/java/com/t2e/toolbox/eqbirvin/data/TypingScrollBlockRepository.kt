@@ -19,6 +19,15 @@ class TypingScrollBlockRepository(
     private val _isScrollSuppressed = MutableStateFlow(false)
     val isScrollSuppressed: StateFlow<Boolean> = _isScrollSuppressed.asStateFlow()
 
+    private val _isSuspended = MutableStateFlow(false)
+
+    /** True while another feature needs the keyboard surface, e.g. as a touchpad for a connected device. */
+    val isSuspended: StateFlow<Boolean> = _isSuspended.asStateFlow()
+
+    fun setSuspended(suspended: Boolean) {
+        _isSuspended.value = suspended
+    }
+
     fun setServiceConnected(connected: Boolean) {
         _isServiceConnected.value = connected
         if (!connected) {

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.17.0] - 2026-12-22
+### Added
+- **Bluetooth Keyboard & Mouse**: use the Titan 2 Elite's physical keyboard and a touchpad to control another phone, tablet or computer. The other device sees a standard Bluetooth keyboard and mouse, so nothing needs to be installed on it and it shows its own cursor.
+  - **Typing**: Shift, Alt and Sym work as printed; tap once for the next key, twice to lock. On-screen keys add Ctrl, Alt, Meta, Esc, Tab, arrows, Back, Home, Recents and a symbol row.
+  - **Touchpad**: one finger moves, two fingers scroll, tap clicks, two-finger tap right-clicks, and Left/Right buttons can be held to drag. Swiping the physical keyboard also moves the cursor, and is ignored while you type.
+  - **Settings**: pointer speed, natural scrolling, tap to click and keyboard-swipe cursor.
+  - Reconnects to the last device when opened. The connection lasts while the screen is open, because Android only allows a visible app to act as a keyboard.
+  - Block Scroll While Typing is paused while connected. Characters outside the US layout (such as é) can't be sent, and the app says so when it happens.
+
 ## [0.16.0] - 2026-11-09
 ### Added
 - **App Manager**: disable, enable, uninstall and restore apps through Shizuku, including preinstalled system apps.

@@ -43,6 +43,10 @@ A specialized companion utility for the **Unihertz Titan 2 Elite** (Android 15 /
 > - **ADB Rescue Preparedness:** This is the least-tested feature in the toolbox. It should be used with caution, and only by users who are comfortable with ADB and already have ADB debugging configured on their PC to reset values (`adb shell wm size reset && adb shell wm density reset`) if scaling issues arise. Unihertz system packages can behave unpredictably when modifying `wm size`.
 > - **Lockscreen / Pedometer Conflict:** If you have the built-in Unihertz pedometer app disabled or uninstalled, changing display density wreaks havoc on the lockscreen and System UI.
 
+### 5. Bluetooth Keyboard & Mouse
+- **Control Another Device:** Uses Android's Bluetooth HID Device profile, so a phone, tablet or computer sees the Titan 2 Elite as a standard keyboard and mouse with its own native cursor and no companion app.
+- **Touchpad:** On-screen touchpad with scrolling, taps and hold-to-drag buttons, plus cursor control by swiping the physical keyboard.
+
 ---
 
 ## Requirements

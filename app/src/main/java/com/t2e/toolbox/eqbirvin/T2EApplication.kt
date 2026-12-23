@@ -60,6 +60,14 @@ class T2EApplication : Application() {
         )
     }
 
+    val remoteInputSettings: com.t2e.toolbox.eqbirvin.data.RemoteInputSettings by lazy {
+        com.t2e.toolbox.eqbirvin.data.RemoteInputSettings(applicationContext)
+    }
+
+    val bluetoothHidRepository: com.t2e.toolbox.eqbirvin.data.BluetoothHidRepository by lazy {
+        com.t2e.toolbox.eqbirvin.data.BluetoothHidRepository(applicationContext, remoteInputSettings)
+    }
+
     override fun onCreate() {
         super.onCreate()
         circleToSearchCleanupRepository.startObserving()
